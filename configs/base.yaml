@@ -1,0 +1,29 @@
+# Base configuration template for experiments.
+# Copy this file to a new YAML file in configs/ for each experiment.
+
+# Fixed random seed for reproducible results
+seed: 42
+
+# Input image and mask resolution (width and height in pixels)
+image_size: 256
+
+# Training placeholders (fill in for each experiment)
+batch_size: null       # Placeholder: e.g. 16 (check actual GPU memory on T4)
+epochs: null           # Placeholder: number of training epochs
+learning_rate: 1e-4
+optimizer: adamw
+
+# Model and loss placeholders (to be defined in Phases 2 and 3)
+model:
+  name: null           # Placeholder: e.g. baseline ResNet-50 + U-Net
+
+loss:
+  name: null           # Placeholder: e.g. bce_dice or focal_tversky
+
+# Project folder paths
+paths:
+  data_dir: data/
+  manifests_dir: data/
+  results_dir: results/
+  figures_dir: figures/
+  checkpoints_dir: checkpoints/

@@ -1,0 +1,45 @@
+# Saved model weights and training checkpoints
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.safetensors
+*.h5
+
+# Raw dataset folders (keep CSV manifests and split files in data/)
+data/raw/
+data/datasets/
+data/CASIA*/
+data/Columbia/
+data/CoMoFoD/
+data/Coverage/
+data/IMD2020/
+data/NIST*/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Jupyter Notebook temporary checkpoints
+.ipynb_checkpoints/
+
+# Large archive and media files
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.npy
+*.npz
+*.parquet
+
+# Local environment and OS files
+.env
+.venv/
+venv/
+.DS_Store
+Thumbs.db

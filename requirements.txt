@@ -1,0 +1,13 @@
+torch
+torchvision
+segmentation-models-pytorch
+albumentations
+opencv-python-headless
+numpy
+pandas
+scikit-learn
+matplotlib
+pyyaml
+tqdm
+imagehash
+pillow
