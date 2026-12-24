@@ -66,14 +66,14 @@ Configured in `configs/data.yaml` and executed in the Python 3.12 virtual enviro
   - `resolve(path)` resolves relative or absolute paths (normalizing Windows separators) strictly inside `config["root"]` and raises `FileNotFoundError` if missing.
   - `mask_path_for(image_path)` returns `None` for `Au/`, and for `Tp/` checks `Gt/<stem>_gt.png` first and `Gt/<stem>_gt<original_ext>` second (verified CASIA v2 `_gt` suffix).
 - **Pre-resize dimension check:** for tampered rows (`label = 1`), opens both image and mask with PIL and raises a `RuntimeError` naming both files if raw `(width, height)` differ before resizing.
-- **Size categories (`size_bin`):** derived from `area_ratio` using `config["bins"]` (`< 0.01` → `small`, `0.01 to < 0.10` → `medium`, `>= 0.10` → `large`). Authentic rows have `area_ratio = 0.0` (mapping to `small`); pixel metrics always filter to tampered images (`label == 1`) only.
+- **Size categories (`size_bin`):** derived authoritatively from `label` and `area_ratio` using `config["bins"]`: authentic rows (`label = 0`) get **`"na"`** (never `"small"`), while tampered rows (`label = 1`) get `< 0.01` → `"small"`, `0.01 to < 0.10` → `"medium"`, `>= 0.10` → `"large"`. Per-bin counts are printed once at dataset load time.
 - **Returned dictionary keys:**
   - `image`: `torch.float32` tensor `[3, 256, 256]`
   - `mask`: `torch.float32` tensor `[1, 256, 256]`
   - `label`: `torch.int64` scalar tensor (`0` or `1`)
   - `path`: `str` (resolved image path)
   - `area_ratio`: `float`
-  - `size_bin`: `str` (`"small"`, `"medium"`, or `"large"`)
+  - `size_bin`: `str` (`"na"`, `"small"`, `"medium"`, or `"large"`)
 
 No augmentation is applied in this Day 2 baseline pipeline.
 
@@ -106,6 +106,15 @@ Tampered-only category counts (`small` / `medium` / `large`):
 - **Train:** `784` / `1,962` / `840`
 - **Validation:** `168` / `421` / `180`
 - **Test:** `168` / `420` / `180`
+
+### Authoritative `size_bin` Assignment (`"na"` for Authentic Rows)
+
+Authentic rows (`label = 0`) carry **`size_bin = "na"`** (never `"small"`), keeping per-bin tables uncontaminated. Only tampered rows (`label = 1`) are assigned `small`, `medium`, or `large`:
+
+| Scope | `na` (Authentic) | `small` (`< 0.01`) | `medium` (`0.01–< 0.10`) | `large` (`>= 0.10`) | Total |
+|---|---:|---:|---:|---:|---:|
+| **Full dataset** | **7,491** | **1,120** | **2,803** | **1,200** | **12,614** |
+| **Test split** | **1,124** | **168** | **420** | **180** | **1,892** |
 
 ---
 

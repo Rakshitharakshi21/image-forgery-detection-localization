@@ -4,6 +4,7 @@ Loads images and masks with PIL only, never applies EXIF rotation, creates
 all-zero masks in memory for authentic images, and applies no augmentation.
 """
 
+from collections import Counter
 import math
 import random
 from pathlib import Path
@@ -116,7 +117,11 @@ class ForgeryDataset(Dataset):
                 )
 
             area_ratios.append(ar)
-            size_bins.append(_derive_size_bin(ar, small_thr, medium_thr))
+            if lbl == 0:
+                # Authentic rows have no forged region; keep them out of small/medium/large.
+                size_bins.append("na")
+            else:
+                size_bins.append(_derive_size_bin(ar, small_thr, medium_thr))
 
         df["label"] = labels
         df["area_ratio"] = area_ratios
@@ -142,6 +147,15 @@ class ForgeryDataset(Dataset):
         )
 
         self.transform = TransformPair(config)
+
+        # Print authoritative per-bin counts once at dataset load time
+        bin_counts = Counter(self.size_bins)
+        split_tag = self.split if self.split is not None else "all"
+        print(
+            f"[ForgeryDataset split={split_tag}] size_bin counts: "
+            f"na={bin_counts['na']}, small={bin_counts['small']}, "
+            f"medium={bin_counts['medium']}, large={bin_counts['large']}"
+        )
 
     def __len__(self) -> int:
         return len(self.df)
