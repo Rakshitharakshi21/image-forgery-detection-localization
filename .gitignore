@@ -1,5 +1,8 @@
 # Saved model weights and training checkpoints
 checkpoints/
+results/**/*.pth
+results/**/*.pt
+results/_dryrun/
 *.pth
 *.pt
 *.ckpt
