@@ -28,6 +28,7 @@ about to do and why. Keep code simple and commented where it is not obvious.
   (false-positive area, image-level AUC).
 - Default threshold is 0.5. Any validation-selected threshold is reported separately.
 - Add a small test or sanity check for every new component (dataset, loss, module).
+- Load all images and masks with PIL only. Never apply EXIF rotation (no ImageOps.exif_transpose, no cv2.imread orientation). Masks: convert("L"), binarize at > 127.
 
 # OUTPUT LOCATIONS
 - results/ : CSV files.   figures/ : plots and overlays.   checkpoints/ : model weights.

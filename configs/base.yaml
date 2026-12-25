@@ -22,6 +22,7 @@ loss:
 
 # Project folder paths
 paths:
+  dataset_root: 'C:/datasets/casia'
   data_dir: data/
   manifests_dir: data/
   results_dir: results/
